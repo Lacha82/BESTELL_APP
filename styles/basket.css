@@ -1,4 +1,4 @@
-/* Warenkorb */
+/* Warenkorb: Desktop rechts (sticky), Handy und Tablet als Overlay */
 
 .basket {
     position: sticky;
@@ -12,20 +12,198 @@
     color: rgba(255, 255, 255, 1);
 }
 
+.basket-close {
+    display: none;                  /* X nur im Overlay */
+}
+
 .basket-title {
     font-size: 24px;
     font-weight: 700;
     text-align: center;
 }
 
-/* Nur die Liste scrollt, der Rest vom Warenkorb bleibt stehen */
-.basket-items {
+/* Inhalt unter dem Titel: entweder leer oder Liste + Summen */
+.basket-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;                  /* darf schrumpfen, damit die Liste scrollen kann */
     margin-top: 16px;
-    overflow-y: auto;
 }
 
 .basket-empty {
-    padding: 32px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 16px 0 40px;
     text-align: center;
     color: rgba(220, 220, 220, 1);
+}
+
+.basket-empty-icon {
+    width: 96px;
+}
+
+/* Liste: 3 Cards ganz sichtbar, ab der 4. scrollt nur die Liste (Figma) */
+.basket-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    max-height: 336px;
+    padding-right: 6px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 238, 224, 1) transparent;
+}
+
+.basket-item {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: rgba(255, 238, 224, 1);
+    color: rgba(53, 51, 52, 1);
+}
+
+.basket-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.basket-item-name {
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;        /* lange Namen brechen um statt herauszulaufen */
+}
+
+.basket-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.amount-control {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.amount {
+    min-width: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.amount-button,
+.delete-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: rgba(53, 51, 52, 1);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.amount-button:hover,
+.delete-button:hover {
+    background-color: rgba(255, 255, 255, 1);
+    color: rgba(231, 107, 33, 1);
+}
+
+.delete-button img {
+    width: 20px;
+    height: 20px;
+}
+
+.delete-top {
+    flex-shrink: 0;
+}
+
+.basket-item-price {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Summen bleiben unten stehen */
+.basket-summary {
+    flex-shrink: 0;
+    margin-top: 16px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-size: 15px;
+}
+
+.summary-total {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 2px solid rgba(255, 255, 255, 1);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.buy-button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 24px;
+    background-color: rgba(231, 107, 33, 1);
+    color: rgba(255, 255, 255, 1);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.buy-button:hover {
+    background-color: rgba(201, 88, 20, 1);
+}
+
+/* Handy und Tablet: derselbe Warenkorb als Overlay über der Seite */
+
+@media screen and (max-width: 1023px) {
+    .basket-wrapper.basket-open {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 30;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        padding: 16px;
+        background-color: rgba(0, 0, 0, 0.55);
+    }
+
+    .basket-open .basket {
+        position: relative;
+        top: 0;
+        width: 100%;
+        max-width: 420px;
+        max-height: 100%;
+    }
+
+    .basket-open .basket-close {
+        display: flex;
+        position: absolute;
+        top: 18px;
+        right: 16px;
+    }
+
+    .no-scroll {
+        overflow: hidden;           /* Seite hinter dem Overlay scrollt nicht */
+    }
 }

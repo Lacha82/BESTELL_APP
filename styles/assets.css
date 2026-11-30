@@ -3,3 +3,25 @@
 .text-orange {
     color: rgba(231, 107, 33, 1);
 }
+
+/* Rundes X zum Schließen (Warenkorb-Overlay und Bestellmeldung) */
+.close-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+}
+
+.close-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.close-button img {
+    width: 22px;
+    height: 22px;
+}

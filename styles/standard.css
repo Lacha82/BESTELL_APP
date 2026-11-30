@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;        /* Kategorie-Links scrollen weich */
+}
+
 body {
     margin: 0;
     font-family: 'Figtree', sans-serif;
@@ -13,6 +17,12 @@ body {
 
 h1,
 h2,
+h3,
 p {
     margin: 0;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
 }

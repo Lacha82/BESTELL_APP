@@ -42,15 +42,18 @@
             <p class="restaurant-delivery">Delivery fee 4,99 €</p>
         </section>
 
+        <nav id="categoryNav" class="category-nav" aria-label="Categories"></nav>
+
         <div class="content-wrapper">
             <section id="dishes" class="dishes"></section>
 
-            <aside class="basket-wrapper">
-                <div class="basket">
+            <aside id="basketWrapper" class="basket-wrapper" onclick="closeBasket()">
+                <div class="basket" onclick="event.stopPropagation()">
+                    <button class="close-button basket-close" onclick="closeBasket()" aria-label="Close basket">
+                        <img src="./assets/icons/close.svg" alt="">
+                    </button>
                     <h2 class="basket-title">Your Basket</h2>
-                    <div id="basketItems" class="basket-items">
-                        <p class="basket-empty">Nothing here yet.<br>Go ahead and choose something delicious!</p>
-                    </div>
+                    <div id="basketContent" class="basket-content"></div>
                 </div>
             </aside>
         </div>
@@ -63,6 +66,29 @@
             <span>Cookie Preferences</span>
         </div>
     </footer>
+
+    <nav class="mobile-bar" aria-label="Mobile menu">
+        <div class="mobile-bar-content">
+            <span class="mobile-bar-icon"><img src="./assets/icons/home.svg" alt="Home"></span>
+            <span class="mobile-bar-icon"><img src="./assets/icons/user.svg" alt="Account"></span>
+            <span class="mobile-bar-icon"><img src="./assets/icons/menu.svg" alt="Menu"></span>
+            <button class="mobile-bar-icon basket-button" onclick="openBasket()" aria-label="Open basket">
+                <img src="./assets/icons/cart-white.svg" alt="">
+                <span id="basketBadge" class="basket-badge d-none">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="confirmation" class="confirmation-overlay d-none" onclick="hideConfirmation()">
+        <div class="confirmation" role="status" onclick="event.stopPropagation()">
+            <button class="close-button confirmation-close" onclick="hideConfirmation()" aria-label="Close message">
+                <img src="./assets/icons/close.svg" alt="">
+            </button>
+            <img class="confirmation-truck" src="./assets/img/delivery-truck.png" alt="">
+            <p class="confirmation-title">Order confirmed!</p>
+            <p class="confirmation-text">Your food is on the way!</p>
+        </div>
+    </div>
 </body>
 
 </html>

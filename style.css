@@ -111,6 +111,39 @@ body {
     color: rgba(90, 90, 90, 1);
 }
 
+/* Kategorie-Slider: Links springen zur jeweiligen Kategorie */
+
+.category-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 32px 32px;
+    overflow-x: auto;               /* auf schmalen Bildschirmen wischen statt umbrechen */
+    scrollbar-width: none;          /* ohne sichtbaren Scrollbalken */
+}
+
+.category-link {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px 6px 10px;
+    border-radius: 24px;
+    background-color: rgba(255, 238, 224, 1);
+    color: rgba(53, 51, 52, 1);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.category-link:hover {
+    background-color: rgba(231, 107, 33, 1);
+    color: rgba(255, 255, 255, 1);
+}
+
+.category-link img {
+    height: 32px;
+}
+
 /* Zwei Spalten: Gerichte links, Warenkorb rechts (Kevin L04) */
 
 .content-wrapper {
@@ -148,11 +181,145 @@ body {
     font-size: 14px;
 }
 
-/* Tablet und Mobil: Warenkorb rechts ausgeblendet (kommt als Dialog über einen Button) */
+/* Menüleiste unten: nur auf Handy und Tablet, nur der Warenkorb-Button hat eine Funktion */
+
+.mobile-bar {
+    display: none;
+}
+
+.mobile-bar-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 600px;
+    height: 64px;
+    margin: 0 auto;
+}
+
+.mobile-bar-icon {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background-color: transparent;
+}
+
+.mobile-bar-icon img {
+    width: 30px;
+    height: 30px;
+}
+
+.basket-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Zahl am Warenkorb-Button: so viele Teile liegen im Warenkorb */
+.basket-badge {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background-color: rgba(231, 107, 33, 1);
+    color: rgba(255, 255, 255, 1);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+/* Bestellmeldung nach "Buy now" (statt alert): blendet ein, wartet, blendet aus */
+
+.confirmation-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.45);
+    animation: confirmationFade 4s ease forwards;
+}
+
+.confirmation {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    padding: 32px 24px;
+    border-radius: 24px;
+    background-color: rgba(53, 51, 52, 1);
+    color: rgba(255, 238, 224, 1);
+    text-align: center;
+}
+
+.confirmation-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+.confirmation-truck {
+    width: 96px;
+}
+
+.confirmation-title {
+    margin-top: 12px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.confirmation-text {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+@keyframes confirmationFade {
+    0% {
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Tablet und Handy: Warenkorb rechts ausgeblendet, dafür Menüleiste unten mit Warenkorb-Button */
 
 @media screen and (max-width: 1023px) {
+    body {
+        padding-bottom: 64px;       /* Platz für die Menüleiste */
+    }
+
     .basket-wrapper {
         display: none;
+    }
+
+    .mobile-bar {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        z-index: 20;
+        display: block;
+        width: 100%;
+        background-color: rgba(53, 51, 52, 1);
     }
 }
 
@@ -176,13 +343,29 @@ body {
         height: 40px;
     }
 
+    .burger-menu {
+        display: none;              /* Handy: Menü steckt in der Leiste unten (Figma) */
+    }
+
     .restaurant {
         padding: 0 16px 24px;
     }
 
     .hero-image {
-        width: calc(100% + 32px);
+        width: 100%;
         height: 200px;
+        margin-top: 16px;
+        border-radius: 16px;        /* Handy-Figma: Bild mit Rand und runden Ecken */
+    }
+
+    .restaurant-title {
+        flex-direction: column-reverse;  /* Bewertung über dem Namen (Figma) */
+        gap: 8px;
+    }
+
+    .category-nav {
+        justify-content: flex-start;
+        padding: 0 16px 8px;
     }
 
     .restaurant-logo {
