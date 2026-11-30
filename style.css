@@ -118,8 +118,7 @@ body {
     justify-content: center;
     gap: 12px;
     padding: 0 32px 32px;
-    overflow-x: auto;               /* auf schmalen Bildschirmen wischen statt umbrechen */
-    scrollbar-width: none;          /* ohne sichtbaren Scrollbalken */
+    flex-wrap: wrap;                /* zur Not in die nächste Zeile */
 }
 
 .category-link {
@@ -229,12 +228,14 @@ body {
     border-radius: 10px;
     background-color: rgba(231, 107, 33, 1);
     color: rgba(255, 255, 255, 1);
+    display: flex;                  /* Zahl mittig im Kreis */
+    justify-content: center;
+    align-items: center;
     font-size: 12px;
     font-weight: 700;
-    line-height: 20px;
 }
 
-/* Bestellmeldung nach "Buy now" (statt alert): blendet ein, wartet, blendet aus */
+/* Bestellmeldung nach "Buy now" (statt alert): blendet ein und bleibt, bis man auf X oder daneben klickt */
 
 .confirmation-overlay {
     position: fixed;
@@ -248,7 +249,7 @@ body {
     height: 100%;
     padding: 16px;
     background-color: rgba(0, 0, 0, 0.45);
-    animation: confirmationFade 4s ease forwards;
+    animation: confirmationFade 300ms ease forwards;
 }
 
 .confirmation {
@@ -288,16 +289,8 @@ body {
         opacity: 0;
     }
 
-    8% {
-        opacity: 1;
-    }
-
-    85% {
-        opacity: 1;
-    }
-
     100% {
-        opacity: 0;
+        opacity: 1;
     }
 }
 
@@ -356,7 +349,6 @@ body {
         height: 300px;              /* Handy-Figma: fast quadratisch, mit Rand und runden Ecken */
         margin-top: 16px;
         border-radius: 16px;
-        object-position: 25% center;  /* Burger links und Pizza sichtbar wie in Figma */
     }
 
     .restaurant-title {

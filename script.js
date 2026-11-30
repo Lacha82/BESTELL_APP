@@ -1,7 +1,5 @@
 // Ablauf der Bestell-App. Daten: scripts/db.js (myDishes, myCategories, deliveryFee), HTML: scripts/template.js
 
-let confirmationTimeout;
-
 
 function init() {                                               // wird beim Laden der Seite aufgerufen (<body onload="init()">)
     renderCategoryLinks();
@@ -98,7 +96,7 @@ function deleteFromBasket(index) {
     if (countBasketDishes() === 0) {
         renderBasket();
     } else {
-        document.getElementById('basketItem' + index).remove();
+        document.getElementById('basketItems').innerHTML = getBasketItemsHtml();
         updateTotals();
     }
     updateAddButton(index);
@@ -192,15 +190,12 @@ function buyNow() {                                             // Testbestellun
 }
 
 
-function showConfirmation() {                                   // eigene Meldung statt Browser-Hinweisfenster, verschwindet nach 4 Sekunden
+function showConfirmation() {                                   // eigene Meldung statt Browser-Hinweisfenster, bleibt bis X oder Klick daneben
     document.getElementById('confirmation').classList.remove('d-none');
-    clearTimeout(confirmationTimeout);
-    confirmationTimeout = setTimeout(hideConfirmation, 4000);
 }
 
 
 function hideConfirmation() {
-    clearTimeout(confirmationTimeout);
     document.getElementById('confirmation').classList.add('d-none');
 }
 

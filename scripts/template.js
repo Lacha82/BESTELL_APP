@@ -10,19 +10,26 @@ function getCategoryLinkTemplate(category) {                    // ein Link im K
 }
 
 
-function getCategoryTemplate(category, dishesHtml) {             // Kategorie: Bild, Balken und ihre Gerichte
+function getCategoryTemplate(category, dishesHtml) {             // Kategorie: Sprungpunkt, Balken und ihre Gerichte
     return /*html*/ `
-        <section class="category" id="${category.id}">
-            <div class="category-header">
-                <img class="category-image" src="${category.image}" alt="">
-                <h2 class="category-title">
-                    <span class="category-name">${category.name}</span>
-                    <span class="category-short-name">${category.shortName}</span>
-                    <span class="category-note">${category.note}</span>
-                </h2>
-            </div>
+        <section class="category">
+            <div id="${category.id}" class="category-anchor"></div>
+            ${getCategoryHeaderTemplate(category)}
             ${dishesHtml}
         </section>`;
+}
+
+
+function getCategoryHeaderTemplate(category) {                  // oranger Balken mit Bild, langem und kurzem Namen
+    return /*html*/ `
+        <div class="category-header">
+            <img class="category-image" src="${category.image}" alt="">
+            <h2 class="category-title">
+                <span class="category-name">${category.name}</span>
+                <span class="category-short-name">${category.shortName}</span>
+                <span class="category-note">${category.note}</span>
+            </h2>
+        </div>`;
 }
 
 
@@ -58,7 +65,7 @@ function getDishInfoTemplate(index) {                           // Preis steht z
 function getDishFooterTemplate(index) {
     return /*html*/ `
         <div class="dish-footer">
-            <span class="dish-price dish-price-bottom" aria-hidden="true">${formatPrice(myDishes[index].price)}</span>
+            <span class="dish-price dish-price-bottom">${formatPrice(myDishes[index].price)}</span>
             <button id="addButton${index}" class="dish-button" onclick="addToBasket(${index})">${getAddButtonLabel(index)}</button>
         </div>`;
 }
@@ -67,7 +74,10 @@ function getDishFooterTemplate(index) {
 function getEmptyBasketTemplate() {
     return /*html*/ `
         <div class="basket-empty">
-            <p>Nothing here yet.<br>Go ahead and choose something delicious!</p>
+            <div>
+                <p>Nothing here yet.</p>
+                <p>Go ahead and choose something delicious!</p>
+            </div>
             <img class="basket-empty-icon" src="./assets/icons/cart-peach.svg" alt="">
         </div>`;
 }

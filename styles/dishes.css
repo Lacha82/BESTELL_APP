@@ -1,7 +1,13 @@
 /* Gerichte: Kategorie-Balken mit Bild und Karten (Bootstrap-Karte, angepasst an Figma) */
 
 .category {
-    scroll-margin-top: 104px;       /* Sprung per Link landet unter dem festen Header */
+    position: relative;             /* Bezugspunkt für den Sprungpunkt */
+}
+
+/* Unsichtbarer Sprungpunkt 104px über der Kategorie (80px Header + 24px), damit der Balken nicht unter dem Header landet */
+.category-anchor {
+    position: absolute;
+    top: -104px;
 }
 
 .category + .category {
@@ -79,8 +85,8 @@
 
 .dish-price {
     font-size: 20px;
+    flex-shrink: 0;                 /* Preis wird nie gequetscht, bleibt in einer Zeile */
     font-weight: 500;
-    white-space: nowrap;            /* Preis nie umbrechen */
 }
 
 .dish-price-bottom {
@@ -113,7 +119,6 @@
 
 .dish-button:hover {
     color: rgba(231, 107, 33, 1);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .dish-button-added {
@@ -123,8 +128,8 @@
 /* Handy: Bild der Kategorie mittig über dem Balken */
 
 @media screen and (max-width: 767px) {
-    .category {
-        scroll-margin-top: 16px;    /* Header ist hier nicht fixed */
+    .category-anchor {
+        top: -16px;                 /* Header ist hier nicht fixed */
     }
 
     .category-header {
