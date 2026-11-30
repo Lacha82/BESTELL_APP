@@ -1,28 +1,39 @@
-// HTML-Templates: jede Funktion gibt nur HTML zurück
+// Templates
 
 
-function getCategoryLinkTemplate(category) {                    // ein Link im Kategorie-Slider
+function getCategoryLinkTemplate(category) {
     return /*html*/ `
         <a class="category-link" href="#${category.id}">
-            <img src="${category.image}" alt="">
+            <img src="${category.image}" alt="${category.name}">
             <span>${category.name}</span>
         </a>`;
 }
 
 
-function getCategoryTemplate(category, dishesHtml) {             // Kategorie: Bild, Balken und ihre Gerichte
+function getCategoryTemplate(category, dishesHtml) {
     return /*html*/ `
-        <section class="category" id="${category.id}">
-            <div class="category-header">
-                <img class="category-image" src="${category.image}" alt="">
-                <h2 class="category-title">${category.name} <span class="category-note">${category.note}</span></h2>
-            </div>
+        <section class="category">
+            <div id="${category.id}" class="category-anchor"></div>
+            ${getCategoryHeaderTemplate(category)}
             ${dishesHtml}
         </section>`;
 }
 
 
-function getDishTemplate(index) {                               // Bootstrap: horizontale Karte (Bild links, Text rechts)
+function getCategoryHeaderTemplate(category) {
+    return /*html*/ `
+        <div class="category-header">
+            <img class="category-image" src="${category.image}" alt="${category.name}">
+            <h2 class="category-title">
+                <span class="category-name">${category.name}</span>
+                <span class="category-short-name">${category.shortName}</span>
+                <span class="category-note">${category.note}</span>
+            </h2>
+        </div>`;
+}
+
+
+function getDishTemplate(index) {
     return /*html*/ `
         <article class="card dish-card">
             <div class="row g-0">
@@ -37,7 +48,7 @@ function getDishTemplate(index) {                               // Bootstrap: ho
 }
 
 
-function getDishInfoTemplate(index) {                           // Preis steht zweimal: oben (Desktop) und unten (Handy)
+function getDishInfoTemplate(index) {
     let dish = myDishes[index];
     return /*html*/ `
         <div class="card-body dish-body">
@@ -54,7 +65,7 @@ function getDishInfoTemplate(index) {                           // Preis steht z
 function getDishFooterTemplate(index) {
     return /*html*/ `
         <div class="dish-footer">
-            <span class="dish-price dish-price-bottom" aria-hidden="true">${formatPrice(myDishes[index].price)}</span>
+            <span class="dish-price dish-price-bottom">${formatPrice(myDishes[index].price)}</span>
             <button id="addButton${index}" class="dish-button" onclick="addToBasket(${index})">${getAddButtonLabel(index)}</button>
         </div>`;
 }
@@ -63,13 +74,16 @@ function getDishFooterTemplate(index) {
 function getEmptyBasketTemplate() {
     return /*html*/ `
         <div class="basket-empty">
-            <p>Nothing here yet.<br>Go ahead and choose something delicious!</p>
-            <img class="basket-empty-icon" src="./assets/icons/cart-peach.svg" alt="">
+            <div>
+                <p>Nothing here yet.</p>
+                <p>Go ahead and choose something delicious!</p>
+            </div>
+            <img class="basket-empty-icon" src="./assets/icons/cart-peach.svg" alt="Empty basket">
         </div>`;
 }
 
 
-function getFilledBasketTemplate(itemsHtml) {                   // Liste (scrollt) und Summen (bleiben stehen)
+function getFilledBasketTemplate(itemsHtml) {
     return /*html*/ `
         <div id="basketItems" class="basket-items">${itemsHtml}</div>
         <div class="basket-summary">
@@ -81,7 +95,7 @@ function getFilledBasketTemplate(itemsHtml) {                   // Liste (scroll
 }
 
 
-function getBasketItemTemplate(index) {                         // Rahmen einer Warenkorb-Card, Inhalt kommt extra
+function getBasketItemTemplate(index) {
     return /*html*/ `
         <article id="basketItem${index}" class="basket-item">${getBasketItemContentTemplate(index)}</article>`;
 }
@@ -101,7 +115,7 @@ function getBasketItemContentTemplate(index) {
 }
 
 
-function getAmountControlTemplate(index) {                      // − Menge +
+function getAmountControlTemplate(index) {
     return /*html*/ `
         <div class="amount-control">
             ${getDecreaseTemplate(index)}
@@ -111,16 +125,16 @@ function getAmountControlTemplate(index) {                      // − Menge +
 }
 
 
-function getDecreaseTemplate(index) {                           // Menge 1: Mülleimer statt Minus (Figma)
+function getDecreaseTemplate(index) {
     if (myDishes[index].amount === 1) {
         return getDeleteButtonTemplate(index, '');
     }
     return /*html*/ `
-        <button class="amount-button" onclick="decreaseAmount(${index})" aria-label="One less">−</button>`;
+        <button class="amount-button" onclick="decreaseAmount(${index})" aria-label="One less">-</button>`;
 }
 
 
-function getTopDeleteTemplate(index) {                          // ab Menge 2: Mülleimer oben rechts
+function getTopDeleteTemplate(index) {
     if (myDishes[index].amount === 1) {
         return '';
     }
@@ -131,6 +145,6 @@ function getTopDeleteTemplate(index) {                          // ab Menge 2: M
 function getDeleteButtonTemplate(index, extraClass) {
     return /*html*/ `
         <button class="delete-button ${extraClass}" onclick="deleteFromBasket(${index})" aria-label="Remove from basket">
-            <img src="./assets/icons/trash.svg" alt="">
+            <img src="./assets/icons/trash.svg" alt="Delete">
         </button>`;
 }

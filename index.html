@@ -50,7 +50,7 @@
             <aside id="basketWrapper" class="basket-wrapper" onclick="closeBasket()">
                 <div class="basket" onclick="event.stopPropagation()">
                     <button class="close-button basket-close" onclick="closeBasket()" aria-label="Close basket">
-                        <img src="./assets/icons/close.svg" alt="">
+                        <img src="./assets/icons/close.svg" alt="Close">
                     </button>
                     <h2 class="basket-title">Your Basket</h2>
                     <div id="basketContent" class="basket-content"></div>
@@ -73,18 +73,18 @@
             <span class="mobile-bar-icon"><img src="./assets/icons/user.svg" alt="Account"></span>
             <span class="mobile-bar-icon"><img src="./assets/icons/menu.svg" alt="Menu"></span>
             <button class="mobile-bar-icon basket-button" onclick="openBasket()" aria-label="Open basket">
-                <img src="./assets/icons/cart-white.svg" alt="">
+                <img src="./assets/icons/cart-white.svg" alt="Basket">
                 <span id="basketBadge" class="basket-badge d-none">0</span>
             </button>
         </div>
     </nav>
 
     <div id="confirmation" class="confirmation-overlay d-none" onclick="hideConfirmation()">
-        <div class="confirmation" role="status" onclick="event.stopPropagation()">
+        <div class="confirmation" onclick="event.stopPropagation()">
             <button class="close-button confirmation-close" onclick="hideConfirmation()" aria-label="Close message">
-                <img src="./assets/icons/close.svg" alt="">
+                <img src="./assets/icons/close.svg" alt="Close">
             </button>
-            <img class="confirmation-truck" src="./assets/img/delivery-truck.png" alt="">
+            <img class="confirmation-truck" src="./assets/img/delivery-truck.png" alt="Delivery truck">
             <p class="confirmation-title">Order confirmed!</p>
             <p class="confirmation-text">Your food is on the way!</p>
         </div>

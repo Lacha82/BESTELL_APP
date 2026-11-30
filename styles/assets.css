@@ -1,10 +1,10 @@
-/* Bausteine, die mehrfach vorkommen, z. B. Buttons */
+/* Bausteine */
 
 .text-orange {
     color: rgba(231, 107, 33, 1);
 }
 
-/* Rundes X zum Schließen (Warenkorb-Overlay und Bestellmeldung) */
+/* X-Button */
 .close-button {
     display: flex;
     justify-content: center;

@@ -1,11 +1,14 @@
-/* Gerichte: Kategorie-Balken mit Bild und Karten (Bootstrap-Karte, angepasst an Figma) */
+/* Gerichte */
 
 .category {
-    scroll-margin-top: 104px;       /* Sprung per Link landet unter dem festen Header */
+    position: relative;
+    margin-bottom: 48px;
 }
 
-.category + .category {
-    margin-top: 48px;
+/* Sprungpunkt für die Kategorie-Links */
+.category-anchor {
+    position: absolute;
+    top: -104px;
 }
 
 .category-header {
@@ -18,7 +21,6 @@
     color: rgba(255, 255, 255, 1);
 }
 
-/* Bild der Kategorie liegt links und ragt oben über den Balken */
 .category-image {
     position: absolute;
     left: 24px;
@@ -36,6 +38,10 @@
     font-weight: 400;
 }
 
+.category-short-name {
+    display: none;
+}
+
 .dish-card {
     max-width: 720px;
     margin: 0 auto 24px;
@@ -49,11 +55,10 @@
     width: 100%;
     height: 100%;
     min-height: 128px;
-    object-fit: cover;              /* füllt die Fläche ohne Verzerrung */
+    object-fit: cover;
     border-radius: 12px;
 }
 
-/* Text rechts: Name und Preis oben, Button unten rechts */
 .dish-body {
     display: flex;
     flex-direction: column;
@@ -75,12 +80,12 @@
 
 .dish-price {
     font-size: 20px;
+    flex-shrink: 0;
     font-weight: 500;
-    white-space: nowrap;            /* Preis nie umbrechen */
 }
 
 .dish-price-bottom {
-    display: none;                  /* nur auf dem Handy unten links */
+    display: none;
 }
 
 .dish-description {
@@ -94,7 +99,7 @@
     justify-content: flex-end;
     align-items: center;
     gap: 16px;
-    margin-top: auto;               /* schiebt Button (und Preis) nach unten */
+    margin-top: auto;
     padding-top: 12px;
 }
 
@@ -109,31 +114,30 @@
 
 .dish-button:hover {
     color: rgba(231, 107, 33, 1);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .dish-button-added {
-    color: rgba(231, 107, 33, 1);   /* "Added 2" in Orange (Figma) */
+    color: rgba(231, 107, 33, 1);
 }
 
-/* Handy: Bild der Kategorie mittig über dem Balken */
+/* Handy */
 
 @media screen and (max-width: 767px) {
-    .category {
-        scroll-margin-top: 16px;    /* Header ist hier nicht fixed */
+    .category-anchor {
+        top: -16px;
     }
 
     .category-header {
         justify-content: center;
-        margin-top: 64px;
+        margin: 52px -16px 24px;
         padding: 10px 16px;
         text-align: center;
     }
 
     .category-image {
         left: 50%;
-        bottom: calc(100% - 14px);
-        height: 60px;
+        bottom: calc(100% - 12px);
+        height: 48px;
         transform: translateX(-50%);
     }
 
@@ -141,16 +145,25 @@
         font-size: 26px;
     }
 
+    .category-name {
+        display: none;
+    }
+
+    .category-short-name {
+        display: inline;
+    }
+
     .category-note {
-        font-size: 20px;
+        font-size: 18px;
     }
 }
 
-/* Unter 576px: Bild oben, Text darunter (Bootstrap col-sm), Preis unten links */
+/* kleines Handy */
 
 @media screen and (max-width: 575px) {
     .dish-image {
-        height: 160px;
+        height: 100px;
+        min-height: 100px;
     }
 
     .dish-body {
