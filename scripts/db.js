@@ -1,5 +1,4 @@
-// Gerichte aus der Figma-Vorlage "BestellApp" (BurgerHouse). Preis als Number.
-// "amount" = wie oft das Gericht im Warenkorb liegt (Start 0, nie unter 0).
+// Gerichte (aus Figma), amount = wie oft im Warenkorb
 
 let myDishes = [
     {
@@ -101,8 +100,7 @@ let myDishes = [
 ];
 
 
-// Kategorien in der Reihenfolge der Seite. "id" ist das Sprungziel für die Kategorie-Links,
-// "shortName" steht auf dem Handy im Balken (Figma).
+// Kategorien
 let myCategories = [
     {
         "name": "Burger & Sandwiches",

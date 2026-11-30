@@ -1,11 +1,11 @@
-/* Nur echte Standards, die für die ganze Seite gelten */
+/* Standard */
 
 * {
     box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;        /* Kategorie-Links scrollen weich */
+    scroll-behavior: smooth;
 }
 
 body {

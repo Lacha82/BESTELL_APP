@@ -1,17 +1,14 @@
-/* Gerichte: Kategorie-Balken mit Bild und Karten (Bootstrap-Karte, angepasst an Figma) */
+/* Gerichte */
 
 .category {
-    position: relative;             /* Bezugspunkt für den Sprungpunkt */
+    position: relative;
+    margin-bottom: 48px;
 }
 
-/* Unsichtbarer Sprungpunkt 104px über der Kategorie (80px Header + 24px), damit der Balken nicht unter dem Header landet */
+/* Sprungpunkt für die Kategorie-Links */
 .category-anchor {
     position: absolute;
     top: -104px;
-}
-
-.category + .category {
-    margin-top: 48px;
 }
 
 .category-header {
@@ -24,7 +21,6 @@
     color: rgba(255, 255, 255, 1);
 }
 
-/* Bild der Kategorie liegt links und ragt oben über den Balken */
 .category-image {
     position: absolute;
     left: 24px;
@@ -43,7 +39,7 @@
 }
 
 .category-short-name {
-    display: none;                  /* Kurzname nur auf dem Handy (Figma: "Burger") */
+    display: none;
 }
 
 .dish-card {
@@ -59,11 +55,10 @@
     width: 100%;
     height: 100%;
     min-height: 128px;
-    object-fit: cover;              /* füllt die Fläche ohne Verzerrung */
+    object-fit: cover;
     border-radius: 12px;
 }
 
-/* Text rechts: Name und Preis oben, Button unten rechts */
 .dish-body {
     display: flex;
     flex-direction: column;
@@ -85,12 +80,12 @@
 
 .dish-price {
     font-size: 20px;
-    flex-shrink: 0;                 /* Preis wird nie gequetscht, bleibt in einer Zeile */
+    flex-shrink: 0;
     font-weight: 500;
 }
 
 .dish-price-bottom {
-    display: none;                  /* nur auf dem Handy unten links */
+    display: none;
 }
 
 .dish-description {
@@ -104,7 +99,7 @@
     justify-content: flex-end;
     align-items: center;
     gap: 16px;
-    margin-top: auto;               /* schiebt Button (und Preis) nach unten */
+    margin-top: auto;
     padding-top: 12px;
 }
 
@@ -122,19 +117,19 @@
 }
 
 .dish-button-added {
-    color: rgba(231, 107, 33, 1);   /* "Added 2" in Orange (Figma) */
+    color: rgba(231, 107, 33, 1);
 }
 
-/* Handy: Bild der Kategorie mittig über dem Balken */
+/* Handy */
 
 @media screen and (max-width: 767px) {
     .category-anchor {
-        top: -16px;                 /* Header ist hier nicht fixed */
+        top: -16px;
     }
 
     .category-header {
         justify-content: center;
-        margin: 52px -16px 24px;    /* Balken über die volle Breite, ohne Rand (Figma) */
+        margin: 52px -16px 24px;
         padding: 10px 16px;
         text-align: center;
     }
@@ -163,12 +158,12 @@
     }
 }
 
-/* Unter 576px: Bild oben, Text darunter (Bootstrap col-sm), Preis unten links */
+/* kleines Handy */
 
 @media screen and (max-width: 575px) {
     .dish-image {
-        height: 100px;              /* flacher Bildstreifen wie die Handy-Karte in Figma */
-        min-height: 0;
+        height: 100px;
+        min-height: 100px;
     }
 
     .dish-body {

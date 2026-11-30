@@ -1,14 +1,15 @@
-// Ablauf der Bestell-App. Daten: scripts/db.js (myDishes, myCategories, deliveryFee), HTML: scripts/template.js
+// Bestell-App
 
 
-function init() {                                               // wird beim Laden der Seite aufgerufen (<body onload="init()">)
+// startet beim Laden der Seite
+function init() {
     renderCategoryLinks();
     renderDishes();
     renderBasket();
 }
 
 
-function renderCategoryLinks() {                                // Kategorie-Slider mit Sprung zur Sektion
+function renderCategoryLinks() {
     let linksHtml = '';
     for (let i = 0; i < myCategories.length; i++) {
         linksHtml += getCategoryLinkTemplate(myCategories[i]);
@@ -17,7 +18,8 @@ function renderCategoryLinks() {                                // Kategorie-Sli
 }
 
 
-function renderDishes() {                                       // erst alles sammeln, dann einmal ins DOM schreiben
+// alle Kategorien mit ihren Gerichten anzeigen
+function renderDishes() {
     let dishesHtml = '';
     for (let i = 0; i < myCategories.length; i++) {
         let category = myCategories[i];
@@ -38,7 +40,8 @@ function getDishesOfCategory(categoryName) {
 }
 
 
-function renderBasket() {                                       // ganzer Warenkorb: beim Start, beim ersten Gericht und wenn er leer wird
+// ganzen Warenkorb anzeigen
+function renderBasket() {
     let contentRef = document.getElementById('basketContent');
     if (countBasketDishes() === 0) {
         contentRef.innerHTML = getEmptyBasketTemplate();
@@ -61,7 +64,8 @@ function getBasketItemsHtml() {
 }
 
 
-function addToBasket(index) {                                   // Klick auf "Add to basket"
+// Gericht in den Warenkorb legen
+function addToBasket(index) {
     myDishes[index].amount++;
     if (myDishes[index].amount > 1) {
         refreshBasketItem(index);
@@ -82,7 +86,7 @@ function increaseAmount(index) {
 }
 
 
-function decreaseAmount(index) {                                // nie unter 1, auf 0 geht es nur über den Mülleimer
+function decreaseAmount(index) {
     if (myDishes[index].amount > 1) {
         myDishes[index].amount--;
         refreshBasketItem(index);
@@ -91,6 +95,7 @@ function decreaseAmount(index) {                                // nie unter 1, 
 }
 
 
+// Gericht ganz aus dem Warenkorb nehmen
 function deleteFromBasket(index) {
     myDishes[index].amount = 0;
     if (countBasketDishes() === 0) {
@@ -103,7 +108,8 @@ function deleteFromBasket(index) {
 }
 
 
-function refreshBasketItem(index) {                             // nur diese eine Card neu, dann die Summen
+// nur eine Card neu anzeigen
+function refreshBasketItem(index) {
     document.getElementById('basketItem' + index).innerHTML = getBasketItemContentTemplate(index);
     updateTotals();
 }
@@ -119,7 +125,8 @@ function updateTotals() {
 }
 
 
-function getSubtotal() {                                        // Menge × Preis für alle Gerichte
+// Preis mal Menge für alle Gerichte
+function getSubtotal() {
     let subtotal = 0;
     for (let i = 0; i < myDishes.length; i++) {
         subtotal += myDishes[i].price * myDishes[i].amount;
@@ -128,7 +135,7 @@ function getSubtotal() {                                        // Menge × Prei
 }
 
 
-function countBasketDishes() {                                  // wie viele verschiedene Gerichte (Cards) im Warenkorb liegen
+function countBasketDishes() {
     let count = 0;
     for (let i = 0; i < myDishes.length; i++) {
         if (myDishes[i].amount > 0) {
@@ -139,7 +146,7 @@ function countBasketDishes() {                                  // wie viele ver
 }
 
 
-function countBasketPieces() {                                  // wie viele Teile insgesamt (Zahl am Warenkorb-Button)
+function countBasketPieces() {
     let pieces = 0;
     for (let i = 0; i < myDishes.length; i++) {
         pieces += myDishes[i].amount;
@@ -160,7 +167,7 @@ function updateBasketBadge() {
 }
 
 
-function updateAddButton(index) {                               // "Add to basket" oder "Added 2"
+function updateAddButton(index) {
     let buttonRef = document.getElementById('addButton' + index);
     buttonRef.innerHTML = getAddButtonLabel(index);
     if (myDishes[index].amount > 0) {
@@ -179,7 +186,8 @@ function getAddButtonLabel(index) {
 }
 
 
-function buyNow() {                                             // Testbestellung: Warenkorb leeren, Meldung zeigen
+// Testbestellung
+function buyNow() {
     for (let i = 0; i < myDishes.length; i++) {
         myDishes[i].amount = 0;
         updateAddButton(i);
@@ -190,7 +198,7 @@ function buyNow() {                                             // Testbestellun
 }
 
 
-function showConfirmation() {                                   // eigene Meldung statt Browser-Hinweisfenster, bleibt bis X oder Klick daneben
+function showConfirmation() {
     document.getElementById('confirmation').classList.remove('d-none');
 }
 
@@ -200,7 +208,8 @@ function hideConfirmation() {
 }
 
 
-function openBasket() {                                         // Handy und Tablet: Warenkorb als Overlay, Seite dahinter steht still
+// Warenkorb auf dem Handy öffnen
+function openBasket() {
     document.getElementById('basketWrapper').classList.add('basket-open');
     document.body.classList.add('no-scroll');
 }
@@ -212,6 +221,7 @@ function closeBasket() {
 }
 
 
-function formatPrice(price) {                                   // 16.9 → "16,90 €"
+// 16.9 wird zu 16,90 €
+function formatPrice(price) {
     return price.toFixed(2).replace('.', ',') + ' €';
 }

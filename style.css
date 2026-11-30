@@ -1,10 +1,10 @@
-/* Seite: Header, Inhalt, Footer */
+/* Seite */
 
 body {
     padding-top: 80px;
 }
 
-/* Header: Farbe über die volle Breite, Inhalt in 1440px */
+/* Header */
 
 .header {
     position: fixed;
@@ -29,7 +29,7 @@ body {
     height: 48px;
 }
 
-/* Burger-Menü ist nur ein Platzhalter ohne Funktion */
+/* Burger-Menü */
 .burger-menu {
     display: flex;
     flex-direction: column;
@@ -43,14 +43,14 @@ body {
     background-color: rgba(255, 255, 255, 1);
 }
 
-/* Inhalt in 1440px */
+/* Inhalt */
 
 .main {
     max-width: 1440px;
     margin: 0 auto;
 }
 
-/* Restaurant: großes Bild, Logo halb darüber, Name, Bewertung, Infos (statisch) */
+/* Restaurant */
 
 .restaurant {
     display: flex;
@@ -63,7 +63,7 @@ body {
 .hero-image {
     width: calc(100% + 64px);
     height: 300px;
-    object-fit: cover;              /* füllt die Fläche, schneidet an den Seiten ab */
+    object-fit: cover;
 }
 
 .restaurant-logo {
@@ -111,14 +111,14 @@ body {
     color: rgba(90, 90, 90, 1);
 }
 
-/* Kategorie-Slider: Links springen zur jeweiligen Kategorie */
+/* Kategorie-Links */
 
 .category-nav {
     display: flex;
     justify-content: center;
     gap: 12px;
     padding: 0 32px 32px;
-    flex-wrap: wrap;                /* zur Not in die nächste Zeile */
+    flex-wrap: wrap;
 }
 
 .category-link {
@@ -143,7 +143,7 @@ body {
     height: 32px;
 }
 
-/* Zwei Spalten: Gerichte links, Warenkorb rechts (Kevin L04) */
+/* Gerichte und Warenkorb nebeneinander */
 
 .content-wrapper {
     display: flex;
@@ -152,16 +152,15 @@ body {
 }
 
 .dishes {
-    flex-grow: 1;                   /* nimmt den Platz neben dem Warenkorb */
+    flex-grow: 1;
 }
 
-/* So hoch wie die Gerichte: das ist die Schiene, an der der Warenkorb sticky mitfährt */
 .basket-wrapper {
     width: 300px;
-    flex-shrink: 0;                 /* bleibt immer 300px breit */
+    flex-shrink: 0;
 }
 
-/* Footer: Farbe über die volle Breite, Inhalt in 1440px */
+/* Footer */
 
 .footer {
     background-color: rgba(231, 107, 33, 1);
@@ -180,7 +179,7 @@ body {
     font-size: 14px;
 }
 
-/* Menüleiste unten: nur auf Handy und Tablet, nur der Warenkorb-Button hat eine Funktion */
+/* Leiste unten */
 
 .mobile-bar {
     display: none;
@@ -217,7 +216,6 @@ body {
     background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Zahl am Warenkorb-Button: so viele Teile liegen im Warenkorb */
 .basket-badge {
     position: absolute;
     top: 0;
@@ -228,14 +226,14 @@ body {
     border-radius: 10px;
     background-color: rgba(231, 107, 33, 1);
     color: rgba(255, 255, 255, 1);
-    display: flex;                  /* Zahl mittig im Kreis */
+    display: flex;
     justify-content: center;
     align-items: center;
     font-size: 12px;
     font-weight: 700;
 }
 
-/* Bestellmeldung nach "Buy now" (statt alert): blendet ein und bleibt, bis man auf X oder daneben klickt */
+/* Bestellmeldung */
 
 .confirmation-overlay {
     position: fixed;
@@ -294,11 +292,11 @@ body {
     }
 }
 
-/* Tablet und Handy: Warenkorb rechts ausgeblendet, dafür Menüleiste unten mit Warenkorb-Button */
+/* Tablet */
 
 @media screen and (max-width: 1023px) {
     body {
-        padding-bottom: 64px;       /* Platz für die Menüleiste */
+        padding-bottom: 64px;
     }
 
     .basket-wrapper {
@@ -316,7 +314,7 @@ body {
     }
 }
 
-/* Mobil: Header nicht mehr fixed */
+/* Handy */
 
 @media screen and (max-width: 767px) {
     body {
@@ -337,7 +335,7 @@ body {
     }
 
     .burger-menu {
-        display: none;              /* Handy: Menü steckt in der Leiste unten (Figma) */
+        display: none;
     }
 
     .restaurant {
@@ -346,18 +344,18 @@ body {
 
     .hero-image {
         width: 100%;
-        height: 300px;              /* Handy-Figma: fast quadratisch, mit Rand und runden Ecken */
+        height: 300px;
         margin-top: 16px;
         border-radius: 16px;
     }
 
     .restaurant-title {
-        flex-direction: column-reverse;  /* Bewertung über dem Namen (Figma) */
+        flex-direction: column-reverse;
         gap: 8px;
     }
 
     .category-nav {
-        display: none;              /* Handy-Figma hat keine Kategorie-Links, die Balken trennen die Kategorien */
+        display: none;
     }
 
     .restaurant-logo {
@@ -372,7 +370,7 @@ body {
 
     .restaurant-description {
         font-size: 17px;
-        font-weight: 600;           /* Handy-Figma: Beschreibung fett */
+        font-weight: 600;
     }
 
     .content-wrapper {

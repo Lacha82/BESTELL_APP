@@ -1,11 +1,11 @@
-/* Warenkorb: Desktop rechts (sticky), Handy und Tablet als Overlay */
+/* Warenkorb */
 
 .basket {
     position: sticky;
-    top: 104px;                     /* 80px Header + 24px Abstand */
+    top: 104px;
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 128px);  /* nie höher als der Bildschirm */
+    max-height: calc(100vh - 128px);
     padding: 24px;
     border-radius: 24px;
     background-color: rgba(53, 51, 52, 1);
@@ -13,7 +13,7 @@
 }
 
 .basket-close {
-    display: none;                  /* X nur im Overlay */
+    display: none;
 }
 
 .basket-title {
@@ -22,11 +22,10 @@
     text-align: center;
 }
 
-/* Inhalt unter dem Titel: entweder leer oder Liste + Summen */
 .basket-content {
     display: flex;
     flex-direction: column;
-    min-height: 0;                  /* darf schrumpfen, damit die Liste scrollen kann */
+    min-height: 0;
     margin-top: 16px;
 }
 
@@ -44,12 +43,11 @@
     width: 96px;
 }
 
-/* Liste: 3 Cards ganz sichtbar, ab der 4. scrollt nur die Liste (Figma) */
+/* Liste */
 .basket-items {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    min-height: 0;
     max-height: 336px;
     padding-right: 6px;
     overflow-y: auto;
@@ -126,11 +124,11 @@
 }
 
 .basket-item-price {
-    flex-shrink: 0;                 /* Preis wird nie gequetscht, bleibt in einer Zeile */
+    flex-shrink: 0;
     font-weight: 700;
 }
 
-/* Summen bleiben unten stehen */
+/* Summen */
 .basket-summary {
     flex-shrink: 0;
     margin-top: 16px;
@@ -167,7 +165,7 @@
     background-color: rgba(201, 88, 20, 1);
 }
 
-/* Handy und Tablet: derselbe Warenkorb als Overlay über der Seite */
+/* Warenkorb als Overlay */
 
 @media screen and (max-width: 1023px) {
     .basket-wrapper.basket-open {
@@ -200,6 +198,6 @@
     }
 
     .no-scroll {
-        overflow: hidden;           /* Seite hinter dem Overlay scrollt nicht */
+        overflow: hidden;
     }
 }
