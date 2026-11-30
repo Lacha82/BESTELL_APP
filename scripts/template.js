@@ -15,7 +15,11 @@ function getCategoryTemplate(category, dishesHtml) {             // Kategorie: B
         <section class="category" id="${category.id}">
             <div class="category-header">
                 <img class="category-image" src="${category.image}" alt="">
-                <h2 class="category-title">${category.name} <span class="category-note">${category.note}</span></h2>
+                <h2 class="category-title">
+                    <span class="category-name">${category.name}</span>
+                    <span class="category-short-name">${category.shortName}</span>
+                    <span class="category-note">${category.note}</span>
+                </h2>
             </div>
             ${dishesHtml}
         </section>`;

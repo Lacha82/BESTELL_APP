@@ -353,9 +353,10 @@ body {
 
     .hero-image {
         width: 100%;
-        height: 200px;
+        height: 300px;              /* Handy-Figma: fast quadratisch, mit Rand und runden Ecken */
         margin-top: 16px;
-        border-radius: 16px;        /* Handy-Figma: Bild mit Rand und runden Ecken */
+        border-radius: 16px;
+        object-position: 25% center;  /* Burger links und Pizza sichtbar wie in Figma */
     }
 
     .restaurant-title {
@@ -364,22 +365,22 @@ body {
     }
 
     .category-nav {
-        justify-content: flex-start;
-        padding: 0 16px 8px;
+        display: none;              /* Handy-Figma hat keine Kategorie-Links, die Balken trennen die Kategorien */
     }
 
     .restaurant-logo {
-        width: 112px;
-        height: 112px;
-        margin-top: -56px;
+        width: 140px;
+        height: 140px;
+        margin-top: -70px;
     }
 
     .restaurant-name {
-        font-size: 32px;
+        font-size: 34px;
     }
 
     .restaurant-description {
-        font-size: 16px;
+        font-size: 17px;
+        font-weight: 600;           /* Handy-Figma: Beschreibung fett */
     }
 
     .content-wrapper {

@@ -101,22 +101,26 @@ let myDishes = [
 ];
 
 
-// Kategorien in der Reihenfolge der Seite. "id" ist das Sprungziel für die Kategorie-Links.
+// Kategorien in der Reihenfolge der Seite. "id" ist das Sprungziel für die Kategorie-Links,
+// "shortName" steht auf dem Handy im Balken (Figma).
 let myCategories = [
     {
         "name": "Burger & Sandwiches",
+        "shortName": "Burger",
         "note": "",
         "id": "burger",
         "image": "./assets/img/categories/burger.png"
     },
     {
         "name": "Pizza",
+        "shortName": "Pizza",
         "note": "(30cm)",
         "id": "pizza",
         "image": "./assets/img/categories/pizza.png"
     },
     {
         "name": "Salad",
+        "shortName": "Salad",
         "note": "",
         "id": "salad",
         "image": "./assets/img/categories/salad.png"

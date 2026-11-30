@@ -36,6 +36,10 @@
     font-weight: 400;
 }
 
+.category-short-name {
+    display: none;                  /* Kurzname nur auf dem Handy (Figma: "Burger") */
+}
+
 .dish-card {
     max-width: 720px;
     margin: 0 auto 24px;
@@ -125,15 +129,15 @@
 
     .category-header {
         justify-content: center;
-        margin-top: 64px;
+        margin: 52px -16px 24px;    /* Balken über die volle Breite, ohne Rand (Figma) */
         padding: 10px 16px;
         text-align: center;
     }
 
     .category-image {
         left: 50%;
-        bottom: calc(100% - 14px);
-        height: 60px;
+        bottom: calc(100% - 12px);
+        height: 48px;
         transform: translateX(-50%);
     }
 
@@ -141,8 +145,16 @@
         font-size: 26px;
     }
 
+    .category-name {
+        display: none;
+    }
+
+    .category-short-name {
+        display: inline;
+    }
+
     .category-note {
-        font-size: 20px;
+        font-size: 18px;
     }
 }
 
@@ -150,7 +162,8 @@
 
 @media screen and (max-width: 575px) {
     .dish-image {
-        height: 160px;
+        height: 100px;              /* flacher Bildstreifen wie die Handy-Karte in Figma */
+        min-height: 0;
     }
 
     .dish-body {
