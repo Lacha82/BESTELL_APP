@@ -49,14 +49,13 @@ function getDishTemplate(index) {
 
 
 function getDishInfoTemplate(index) {
-    let dish = myDishes[index];
     return /*html*/ `
         <div class="card-body dish-body">
             <div class="dish-head">
-                <h3 class="card-title dish-name">${dish.name}</h3>
-                <span class="dish-price dish-price-top">${formatPrice(dish.price)}</span>
+                <h3 class="card-title dish-name">${myDishes[index].name}</h3>
+                <span class="dish-price dish-price-top">${formatPrice(myDishes[index].price)}</span>
             </div>
-            <p class="card-text dish-description">${dish.description}</p>
+            <p class="card-text dish-description">${myDishes[index].description}</p>
             ${getDishFooterTemplate(index)}
         </div>`;
 }
@@ -66,7 +65,7 @@ function getDishFooterTemplate(index) {
     return /*html*/ `
         <div class="dish-footer">
             <span class="dish-price dish-price-bottom">${formatPrice(myDishes[index].price)}</span>
-            <button id="addButton${index}" class="dish-button" onclick="addToBasket(${index})">${getAddButtonLabel(index)}</button>
+            <button id="addButton${index}" class="dish-button" onclick="addToBasket(${index})">Add to basket</button>
         </div>`;
 }
 
@@ -95,50 +94,38 @@ function getFilledBasketTemplate(itemsHtml) {
 }
 
 
-function getBasketItemTemplate(index) {
+function getBasketItemTemplate(index, contentHtml) {
     return /*html*/ `
-        <article id="basketItem${index}" class="basket-item">${getBasketItemContentTemplate(index)}</article>`;
+        <article id="basketItem${index}" class="basket-item">${contentHtml}</article>`;
 }
 
 
-function getBasketItemContentTemplate(index) {
-    let dish = myDishes[index];
+function getBasketItemContentTemplate(dish, topDeleteHtml, amountControlHtml, priceText) {
     return /*html*/ `
         <div class="basket-item-head">
             <h3 class="basket-item-name">${dish.amount} x ${dish.name}</h3>
-            ${getTopDeleteTemplate(index)}
+            ${topDeleteHtml}
         </div>
         <div class="basket-item-row">
-            ${getAmountControlTemplate(index)}
-            <span class="basket-item-price">${formatPrice(dish.price * dish.amount)}</span>
+            ${amountControlHtml}
+            <span class="basket-item-price">${priceText}</span>
         </div>`;
 }
 
 
-function getAmountControlTemplate(index) {
+function getAmountControlTemplate(index, amount, decreaseHtml) {
     return /*html*/ `
         <div class="amount-control">
-            ${getDecreaseTemplate(index)}
-            <span class="amount">${myDishes[index].amount}</span>
+            ${decreaseHtml}
+            <span class="amount">${amount}</span>
             <button class="amount-button" onclick="increaseAmount(${index})" aria-label="One more">+</button>
         </div>`;
 }
 
 
-function getDecreaseTemplate(index) {
-    if (myDishes[index].amount === 1) {
-        return getDeleteButtonTemplate(index, '');
-    }
+function getMinusButtonTemplate(index) {
     return /*html*/ `
         <button class="amount-button" onclick="decreaseAmount(${index})" aria-label="One less">-</button>`;
-}
-
-
-function getTopDeleteTemplate(index) {
-    if (myDishes[index].amount === 1) {
-        return '';
-    }
-    return getDeleteButtonTemplate(index, 'delete-top');
 }
 
 

@@ -57,7 +57,7 @@ function getBasketItemsHtml() {
     let itemsHtml = '';
     for (let i = 0; i < myDishes.length; i++) {
         if (myDishes[i].amount > 0) {
-            itemsHtml += getBasketItemTemplate(i);
+            itemsHtml += getBasketItemTemplate(i, getBasketItemContentHtml(i));
         }
     }
     return itemsHtml;
@@ -72,7 +72,7 @@ function addToBasket(index) {
     } else if (countBasketDishes() === 1) {
         renderBasket();
     } else {
-        document.getElementById('basketItems').innerHTML += getBasketItemTemplate(index);
+        document.getElementById('basketItems').innerHTML += getBasketItemTemplate(index, getBasketItemContentHtml(index));
         updateTotals();
     }
     updateAddButton(index);
@@ -110,8 +110,22 @@ function deleteFromBasket(index) {
 
 // nur eine Card neu anzeigen
 function refreshBasketItem(index) {
-    document.getElementById('basketItem' + index).innerHTML = getBasketItemContentTemplate(index);
+    document.getElementById('basketItem' + index).innerHTML = getBasketItemContentHtml(index);
     updateTotals();
+}
+
+
+// Inhalt einer Card: bei Menge 1 Mülleimer statt Minus, ab 2 Mülleimer oben
+function getBasketItemContentHtml(index) {
+    let dish = myDishes[index];
+    let decreaseHtml = getMinusButtonTemplate(index);
+    let topDeleteHtml = getDeleteButtonTemplate(index, 'delete-top');
+    if (dish.amount === 1) {
+        decreaseHtml = getDeleteButtonTemplate(index, '');
+        topDeleteHtml = '';
+    }
+    let amountControlHtml = getAmountControlTemplate(index, dish.amount, decreaseHtml);
+    return getBasketItemContentTemplate(dish, topDeleteHtml, amountControlHtml, formatPrice(dish.price * dish.amount));
 }
 
 

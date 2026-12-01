@@ -15,17 +15,17 @@
     position: relative;
     display: flex;
     align-items: center;
-    margin: 16px 0 24px;
-    padding: 12px 24px 12px 112px;
+    width: 100vw;
+    margin: 16px 0 24px -32px;
+    padding: 12px 24px 12px calc(52px + (100% - 720px) / 2);
     background-color: rgba(231, 107, 33, 1);
     color: rgba(255, 255, 255, 1);
 }
 
 .category-image {
-    position: absolute;
-    left: 24px;
-    bottom: 4px;
+    align-self: flex-end;
     height: 72px;
+    margin: -28px 16px -6px 0;
 }
 
 .category-title {
@@ -120,6 +120,23 @@
     color: rgba(231, 107, 33, 1);
 }
 
+/* Großer Bildschirm: Balken trotzdem bis an den Rand */
+
+@media screen and (min-width: 1441px) {
+    .category-header {
+        margin-left: calc((1440px - 100vw) / 2 - 32px);
+        padding-left: calc((100vw - 1440px) / 2 + 52px + (100% - 720px) / 2);
+    }
+}
+
+/* Karten noch nicht 720px breit: Bild an den Rand der Karten */
+
+@media screen and (min-width: 1024px) and (max-width: 1115px) {
+    .category-header {
+        padding-left: 52px;
+    }
+}
+
 /* Handy */
 
 @media screen and (max-width: 767px) {
@@ -129,14 +146,16 @@
 
     .category-header {
         justify-content: center;
-        margin: 52px -16px 24px;
+        margin: 52px 0 24px -16px;
         padding: 10px 16px;
         text-align: center;
     }
 
     .category-image {
+        position: absolute;
         left: 50%;
         bottom: calc(100% - 12px);
+        margin: 0;
         height: 48px;
         transform: translateX(-50%);
     }

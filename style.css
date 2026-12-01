@@ -2,6 +2,7 @@
 
 body {
     padding-top: 80px;
+    overflow-x: hidden;
 }
 
 /* Header */
@@ -153,6 +154,7 @@ body {
 
 .dishes {
     flex-grow: 1;
+    min-width: 0;
 }
 
 .basket-wrapper {
