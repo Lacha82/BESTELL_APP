@@ -120,16 +120,12 @@
     color: rgba(231, 107, 33, 1);
 }
 
-/* Großer Bildschirm: Balken trotzdem bis an den Rand */
-
 @media screen and (min-width: 1441px) {
     .category-header {
         margin-left: calc((1440px - 100vw) / 2 - 32px);
         padding-left: calc((100vw - 1440px) / 2 + 52px + (100% - 720px) / 2);
     }
 }
-
-/* Karten noch nicht 720px breit: Bild an den Rand der Karten */
 
 @media screen and (min-width: 1024px) and (max-width: 1115px) {
     .category-header {
